@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DMRC Attendance</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand">
+          <img class="brand__logo" src="/logo.png" alt="DMRC logo" />
+          <div class="brand__name">DMRC Attendance</div>
+        </div>
+        <nav class="nav">
+          <a class="nav__link" href="#/">Home</a>
+          <a class="nav__link" href="#/about">About us</a>
+          <button class="nav__link nav__link--button" id="navLoginBtn" type="button">Login</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <section id="routeHome" class="route route--active">
+        <div class="hero">
+          <img class="hero__logo" src="/logo.png" alt="DMRC logo" />
+          <h1 class="hero__title">Welcome to Delhi Metro Rail Corporation</h1>
+          <p class="hero__subtitle">Facial Attendance Based Attendance System</p>
+          <button class="btn btn--primary" id="getStartedBtn" type="button">Get Started</button>
+          <div class="hero__footer">© Delhi Metro Rail Corporation Ltd.</div>
+        </div>
+      </section>
+
+      <section id="routeCamera" class="route">
+        <div class="cameraPage">
+          <div class="cameraCard">
+            <div class="cameraCard__title">Face Attendance</div>
+            <div class="cameraCard__box" aria-label="Face capture box">
+              <video id="cameraVideo" autoplay playsinline muted></video>
+              <img id="capturedPreview" alt="Captured face preview" hidden />
+              <div class="cameraCard__overlay"></div>
+            </div>
+            <div class="cameraCard__actions">
+              <button class="btn btn--primary" id="captureBtn" type="button">Capture</button>
+              <button class="btn btn--ghost" id="logoutBtn" type="button">Log out</button>
+            </div>
+            <div class="cameraCard__status" id="cameraStatus" role="status"></div>
+          </div>
+
+          <div class="detailsCard" id="detailsCard" hidden>
+            <div class="detailsCard__title">Attendance Marked</div>
+            <div class="detailsGrid">
+              <div class="detailsRow"><div class="detailsKey">Name</div><div class="detailsVal" id="dName">-</div></div>
+              <div class="detailsRow"><div class="detailsKey">Station</div><div class="detailsVal" id="dStation">-</div></div>
+              <div class="detailsRow"><div class="detailsKey">Employee code</div><div class="detailsVal" id="dEmpCode">-</div></div>
+              <div class="detailsRow"><div class="detailsKey">Entry time</div><div class="detailsVal" id="dEntryTime">-</div></div>
+              <div class="detailsRow"><div class="detailsKey">Email</div><div class="detailsVal" id="dEmail">-</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="routeAbout" class="route">
+        <div class="about">
+          <h2>About</h2>
+          <p>DMRC Facial Attendance Based Attendance System.</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal" id="loginModal" aria-hidden="true">
+      <div class="modal__backdrop" id="loginBackdrop"></div>
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+        <div class="modal__title" id="loginTitle">DMRC Attendance</div>
+
+        <form class="form" id="loginForm">
+          <label class="field">
+            <span class="field__label">Mail ID</span>
+            <input class="field__input" id="emailInput" type="email" placeholder="you@example.com" required />
+          </label>
+
+          <div class="row2">
+            <label class="field">
+              <span class="field__label">Employee code</span>
+              <input class="field__input" id="empCodeInput" type="text" placeholder="Employee code" required />
+            </label>
+            <label class="field">
+              <span class="field__label">Station</span>
+              <input class="field__input" id="stationInput" type="text" placeholder="Station" required />
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field__label">Password</span>
+            <input class="field__input" id="passwordInput" type="password" placeholder="Enter Your Password" required />
+          </label>
+
+          <div class="captchaRow">
+            <label class="field captchaRow__input">
+              <span class="field__label">Captcha</span>
+              <input class="field__input" id="captchaInput" type="text" placeholder="Enter captcha" required />
+            </label>
+            <div class="captchaRow__challenge">
+              <div class="captcha" id="captchaText" aria-label="Captcha code"></div>
+              <button class="btn btn--ghost btn--icon" id="captchaRefresh" type="button" aria-label="Refresh captcha">
+                ↻
+              </button>
+            </div>
+          </div>
+
+          <button class="btn btn--primary btn--full" id="signInBtn" type="submit">Sign in</button>
+          <button class="linkBtn" type="button" id="forgotBtn">Forgot your password?</button>
+          <div class="form__error" id="loginError" role="alert" hidden></div>
+          <div class="form__hint" id="loginHint">
+            Supabase keys are read from <code>dmrc-attendance/.env</code>.
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="verifyModal" id="verifyModal" aria-hidden="true">
+      <div class="verifyModal__backdrop"></div>
+      <div class="verifyModal__panel" role="dialog" aria-modal="true" aria-labelledby="verifyTitle">
+        <img class="verifyModal__icon" src="/green_tick.png" alt="Verified" />
+        <div class="verifyModal__title" id="verifyTitle">Employee verified</div>
+        <button class="btn btn--primary verifyModal__ok" id="verifyOkBtn" type="button">OK</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
